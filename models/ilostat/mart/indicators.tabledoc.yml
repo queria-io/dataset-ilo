@@ -1,0 +1,42 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title: 指標の一覧
+description: |-
+  収録している ILOSTAT の指標です。1 行が 1 指標です。名称と説明は ILO の英語の表記です。
+primary_key: [indicator_id]
+sources: [ilostat]
+columns:
+  - name: indicator_id
+    title: 指標 ID
+    description: ILOSTAT の指標コードから、末尾の周期（年は _A）を除いたもの。例は UNE_2EAP_SEX_AGE_RT（失業率）
+  - name: name
+    title: 名称（英語）
+    description: 推計値の指標は、名称に推計した年月（Nov. 2026 など）が入る
+  - name: description
+    title: 説明（英語）
+  - name: subject
+    title: 分野（英語）
+    dimension: categorical
+  - name: database_name
+    title: ILOSTAT のデータベース名（英語）
+    dimension: categorical
+  - name: is_modelled
+    title: ILO の推計値か
+    description: true は、国どうしを比べられるように ILO が欠けた値を補って推計した指標（ILO Modelled Estimates）
+    dimension: categorical
+  - name: unit
+    title: 単位（英語）
+    description: persons は人、hours は時間、local currency は各国の通貨。currency の指標は、分類 1 が通貨の種類（各国の通貨、米ドル、購買力平価）
+    dimension: categorical
+  - name: unit_multiplier
+    title: 単位の倍数
+    description: 値に掛けると単位そのものの数になる。1000 なら値は千単位、1000000 なら百万単位
+  - name: first_year
+    title: 最初の年
+  - name: last_year
+    title: 最後の年
+    description: 推計値の指標は将来の年を含むことがある
+  - name: last_updated_on
+    title: ILO の更新日
+  - name: source_url
+    title: 出典 URL
+    description: この指標の値を ILOSTAT から CSV で取得する URL
