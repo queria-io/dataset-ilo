@@ -1,0 +1,15 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title: コードの名称
+description: |-
+  observations の性別・分類・調査・状態・注記のコードの名称です。1 行が 1 コードです。
+primary_key: [type, code]
+sources: [ilostat]
+columns:
+  - name: type
+    title: コードの種類
+    description: sex は性別、classification は分類（年齢、職業、産業など）、source は元の調査、status は値の状態、note は注記
+    dimension: categorical
+  - name: code
+    title: コード
+  - name: name
+    title: 名称（英語）

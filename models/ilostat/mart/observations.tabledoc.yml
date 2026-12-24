@@ -1,0 +1,50 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title: 指標の値
+description: |-
+  国・地域ごとの労働統計の値です。1 行が 1 指標の 1 国・地域・1 調査・1 性別・1 分類の 1 年です。
+
+  - 単位は指標ごとに違います。indicators の unit と unit_multiplier を見てください
+  - 性別や分類には合計の行があります。合計だけを使うときは sex_code が SEX_T、分類がそれぞれの合計のコード（年齢は AGE_YTHADULT_YGE15 など）の行に絞ります
+  - ILO の推計値の指標（indicators の is_modelled が true）は国どうしを比べられます。将来の年の値も含みます
+  - 各国が報告した値の指標は、国によって調査や定義が違います。同じ国・年に複数の調査の値があることがあるので、source_code と note_codes を確かめてください
+  - 世界・地域などの集計の行があります。国だけを比べるときは areas の is_aggregate が false の行に絞ります
+primary_key: [indicator_id, area_code, source_code, sex_code, classification1_code, classification2_code, year]
+sources: [ilostat]
+columns:
+  - name: indicator_id
+    title: 指標 ID
+    description: indicators の indicator_id と同じ
+    dimension: categorical
+  - name: area_code
+    title: 国・地域コード
+    description: 国は ISO 3166-1 alpha-3 の 3 文字コード。areas の area_code と同じ
+    dimension: categorical
+  - name: source_code
+    title: 元の調査のコード
+    description: 名称は codes の type が source の行
+  - name: sex_code
+    title: 性別のコード
+    description: SEX_T は合計、SEX_M は男性、SEX_F は女性。性別で分けない指標は空
+    dimension: categorical
+  - name: classification1_code
+    title: 分類 1 のコード
+    description: 年齢、職業、産業、通貨など。分類の無い指標は空。名称は codes の type が classification の行
+    dimension: categorical
+  - name: classification2_code
+    title: 分類 2 のコード
+    description: 2 つ目の分類。無い指標は空
+    dimension: categorical
+  - name: year
+    title: 年
+  - name: value
+    title: 値
+  - name: status_code
+    title: 状態のコード
+    description: B は系列の断絶、U は信頼性が低い値など。名称は codes の type が status の行
+    dimension: categorical
+  - name: note_codes
+    title: 注記のコード
+    description: 調査の範囲や定義の注記。複数あるときは _ でつなぐ。名称は codes の type が note の行
+  - name: source_url
+    title: 出典 URL
+    description: この指標の値を ILOSTAT から CSV で取得する URL
