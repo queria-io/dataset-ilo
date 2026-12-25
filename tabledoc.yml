@@ -25,6 +25,7 @@ topics:
   - SDGs
   - 国際比較
 language: ja
+spatial_coverage: ["001"]
 
 licenses:
   - id: cc-by-4.0
