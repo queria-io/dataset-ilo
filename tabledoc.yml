@@ -1,10 +1,17 @@
 $schema: https://tabledoc.queria.io/schemas/dataset/v1.json
 name: ilo
-title: ILO 労働統計（ILOSTAT）
-description: |-
-  国際労働機関（ILO）の労働統計 ILOSTAT から、よく使われる 63 指標を収録しています。世界の国・地域の就業者、失業率、労働力率、賃金、最低賃金、労働時間、労働生産性、労働組合の組織率、SDGs の労働の指標などです。
+title:
+  ja: ILO 労働統計（ILOSTAT）
+  en: ILO labor statistics (ILOSTAT)
+description:
+  ja: |-
+    国際労働機関（ILO）の労働統計 ILOSTAT から、よく使われる 63 指標を収録しています。世界の国・地域の就業者、失業率、労働力率、賃金、最低賃金、労働時間、労働生産性、労働組合の組織率、SDGs の労働の指標などです。
 
-  出典は ILO です。値は ILO が公表した数値のままで、Queria が列の名前を付け直し、指標ごとのファイルを 1 つの表にまとめています。
+    出典は ILO です。値は ILO が公表した数値のままで、Queria が列の名前を付け直し、指標ごとのファイルを 1 つの表にまとめています。
+  en: |-
+    Contains 63 commonly used indicators from ILOSTAT, the labor statistics of the International Labour Organization (ILO). They include employment, unemployment rate, labor force participation rate, wages, minimum wages, working time, labor productivity, trade union density rate, and labor-related SDG indicators for countries and areas of the world.
+
+    The source is the ILO. The values are the figures as published by the ILO. Queria renamed the columns and combined the per-indicator files into one table.
 topics:
   - ILO
   - ILOSTAT
@@ -41,4 +48,6 @@ contributors:
 update_frequency: weekly
 schemas:
   - name: ilostat
-    title: ILOSTAT
+    title:
+      ja: ILOSTAT
+      en: ILOSTAT

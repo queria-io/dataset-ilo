@@ -1,18 +1,33 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 国・地域の一覧
-description: |-
-  値に出てくる国・地域です。1 行が 1 国・地域です。世界・地域・所得区分・国の集まり（G20 など）の集計を含みます。
+title:
+  ja: 国・地域の一覧
+  en: List of countries and areas
+description:
+  ja: |-
+    値に出てくる国・地域です。1 行が 1 国・地域です。世界・地域・所得区分・国の集まり（G20 など）の集計を含みます。
+  en: |-
+    Countries and areas that appear in the values. Each row is one country or area. Includes aggregates for the world, regions, income groups, and country groupings (such as the G20).
 primary_key: [area_code]
 sources: [ilostat]
 columns:
   - name: area_code
-    title: 国・地域コード
-    description: 国は ISO 3166-1 alpha-3 の 3 文字コード。集計は X で始まる ILO のコード（世界は X01）で、is_aggregate が false の行に絞ると除ける。コソボ（KOS）とチャネル諸島（CHA）は ILO 独自のコード
+    title:
+      ja: 国・地域コード
+      en: Country or area code
+    description:
+      ja: 国は ISO 3166-1 alpha-3 の 3 文字コード。集計は X で始まる ILO のコード（世界は X01）で、is_aggregate が false の行に絞ると除ける。コソボ（KOS）とチャネル諸島（CHA）は ILO 独自のコード
+      en: Countries use the three-letter ISO 3166-1 alpha-3 code. Aggregates use ILO codes starting with X (the world is X01), and you can exclude them by filtering to rows where is_aggregate is false. Kosovo (KOS) and the Channel Islands (CHA) use ILO's own codes
     entity: country
   - name: name
-    title: 名称（英語）
+    title:
+      ja: 名称（英語）
+      en: Name (English)
     dimension: categorical
   - name: is_aggregate
-    title: 集計か
-    description: true は国ではない集計
+    title:
+      ja: 集計か
+      en: Whether the area is an aggregate
+    description:
+      ja: true は国ではない集計
+      en: true means an aggregate that is not a country
     dimension: categorical
