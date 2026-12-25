@@ -3,12 +3,12 @@ title: 指標の値
 description: |-
   国・地域ごとの労働統計の値です。1 行が 1 指標の 1 国・地域・1 調査・1 性別・1 分類の 1 年です。
 
+  - indicator_id・area_code・source_code・sex_code・classification1_code・classification2_code・year の組で 1 行に決まります。性別や分類の無い指標はその列が空なので、空も 1 つの値として比べてください（SQL では IS NOT DISTINCT FROM）
   - 単位は指標ごとに違います。indicators の unit と unit_multiplier を見てください
   - 性別や分類には合計の行があります。合計だけを使うときは sex_code が SEX_T、分類がそれぞれの合計のコード（年齢は AGE_YTHADULT_YGE15 など）の行に絞ります
   - ILO の推計値の指標（indicators の is_modelled が true）は国どうしを比べられます。将来の年の値も含みます
   - 各国が報告した値の指標は、国によって調査や定義が違います。同じ国・年に複数の調査の値があることがあるので、source_code と note_codes を確かめてください
   - 世界・地域などの集計の行があります。国だけを比べるときは areas の is_aggregate が false の行に絞ります
-primary_key: [indicator_id, area_code, source_code, sex_code, classification1_code, classification2_code, year]
 sources: [ilostat]
 columns:
   - name: indicator_id
