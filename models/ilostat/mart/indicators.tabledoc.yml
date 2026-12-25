@@ -1,42 +1,85 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 指標の一覧
-description: |-
-  収録している ILOSTAT の指標です。1 行が 1 指標です。名称と説明は ILO の英語の表記です。
+title:
+  ja: 指標の一覧
+  en: List of indicators
+description:
+  ja: |-
+    収録している ILOSTAT の指標です。1 行が 1 指標です。名称と説明は ILO の英語の表記です。
+  en: |-
+    The ILOSTAT indicators included in this dataset. Each row is one indicator. Names and descriptions are the ILO's English wording.
 primary_key: [indicator_id]
 sources: [ilostat]
 columns:
   - name: indicator_id
-    title: 指標 ID
-    description: ILOSTAT の指標コードから、末尾の周期（年は _A）を除いたもの。例は UNE_2EAP_SEX_AGE_RT（失業率）
+    title:
+      ja: 指標 ID
+      en: Indicator ID
+    description:
+      ja: ILOSTAT の指標コードから、末尾の周期（年は _A）を除いたもの。例は UNE_2EAP_SEX_AGE_RT（失業率）
+      en: The ILOSTAT indicator code without the trailing frequency (_A for annual). An example is UNE_2EAP_SEX_AGE_RT (unemployment rate)
   - name: name
-    title: 名称（英語）
-    description: 推計値の指標は、名称に推計した年月（Nov. 2026 など）が入る
+    title:
+      ja: 名称（英語）
+      en: Name (English)
+    description:
+      ja: 推計値の指標は、名称に推計した年月（Nov. 2026 など）が入る
+      en: For modelled estimate indicators, the name includes the month and year of the estimate (such as Nov. 2026)
   - name: description
-    title: 説明（英語）
+    title:
+      ja: 説明（英語）
+      en: Description (English)
   - name: subject
-    title: 分野（英語）
+    title:
+      ja: 分野（英語）
+      en: Subject (English)
     dimension: categorical
   - name: database_name
-    title: ILOSTAT のデータベース名（英語）
+    title:
+      ja: ILOSTAT のデータベース名（英語）
+      en: ILOSTAT database name (English)
     dimension: categorical
   - name: is_modelled
-    title: ILO の推計値か
-    description: true は、国どうしを比べられるように ILO が欠けた値を補って推計した指標（ILO Modelled Estimates）
+    title:
+      ja: ILO の推計値か
+      en: Whether it is an ILO estimate
+    description:
+      ja: true は、国どうしを比べられるように ILO が欠けた値を補って推計した指標（ILO Modelled Estimates）
+      en: true means an indicator for which the ILO imputed missing values and produced estimates so that countries can be compared (ILO Modelled Estimates)
     dimension: categorical
   - name: unit
-    title: 単位（英語）
-    description: persons は人、hours は時間、local currency は各国の通貨。currency の指標は、分類 1 が通貨の種類（各国の通貨、米ドル、購買力平価）
+    title:
+      ja: 単位（英語）
+      en: Unit (English)
+    description:
+      ja: persons は人、hours は時間、local currency は各国の通貨。currency の指標は、分類 1 が通貨の種類（各国の通貨、米ドル、購買力平価）
+      en: persons means people, hours means hours, and local currency means each country's currency. For currency indicators, classification 1 is the currency type (local currency, US dollars, purchasing power parity)
     dimension: categorical
   - name: unit_multiplier
-    title: 単位の倍数
-    description: 値に掛けると単位そのものの数になる。1000 なら値は千単位、1000000 なら百万単位
+    title:
+      ja: 単位の倍数
+      en: Unit multiplier
+    description:
+      ja: 値に掛けると単位そのものの数になる。1000 なら値は千単位、1000000 なら百万単位
+      en: Multiply the value by this to get a number in the unit itself. 1000 means the value is in thousands, and 1000000 means it is in millions
   - name: first_year
-    title: 最初の年
+    title:
+      ja: 最初の年
+      en: First year
   - name: last_year
-    title: 最後の年
-    description: 推計値の指標は将来の年を含むことがある
+    title:
+      ja: 最後の年
+      en: Last year
+    description:
+      ja: 推計値の指標は将来の年を含むことがある
+      en: Modelled estimate indicators may include future years
   - name: last_updated_on
-    title: ILO の更新日
+    title:
+      ja: ILO の更新日
+      en: ILO update date
   - name: source_url
-    title: 出典 URL
-    description: この指標の値を ILOSTAT から CSV で取得する URL
+    title:
+      ja: 出典 URL
+      en: Source URL
+    description:
+      ja: この指標の値を ILOSTAT から CSV で取得する URL
+      en: URL to download the values of this indicator from ILOSTAT as CSV
