@@ -19,6 +19,7 @@ columns:
     title: 国・地域コード
     description: 国は ISO 3166-1 alpha-3 の 3 文字コード。areas の area_code と同じ
     dimension: categorical
+    entity: country
   - name: source_code
     title: 元の調査のコード
     description: 名称は codes の type が source の行
