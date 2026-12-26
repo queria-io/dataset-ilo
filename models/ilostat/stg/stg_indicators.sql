@@ -1,4 +1,7 @@
-{# 値の CSV の指標コードには、一覧の id の末尾にある周期（_A は年）が付かない #}
+{#
+  値の CSV の指標コードには、一覧の id の末尾にある周期（_A は年）が付かない。
+  働く貧困層の割合（SDG_0111）は、SDGs のデータベースにあるが、値はすべて ILO の推計値
+#}
 
 select
     indicator as indicator_id,
@@ -6,7 +9,7 @@ select
     trim(regexp_replace("description.label", '<[^>]*>', '', 'g')) as description,
     "subject.label" as subject,
     "database.label" as database_name,
-    database = 'ILOEST' as is_modelled,
+    database = 'ILOEST' or indicator = 'SDG_0111_SEX_AGE_RT' as is_modelled,
     "unit_measure.label" as unit,
     cast(pow(10, cast(unit_mult as integer)) as bigint) as unit_multiplier,
     cast("data.start" as integer) as first_year,

@@ -9,7 +9,7 @@ description:
     - indicator_id・area_code・source_code・sex_code・classification1_code・classification2_code・year の組で 1 行に決まります。性別や分類の無い指標はその列が空なので、空も 1 つの値として比べてください（SQL では IS NOT DISTINCT FROM）
     - 単位は指標ごとに違います。indicators の unit と unit_multiplier を見てください
     - 性別や分類には合計の行があります。合計だけを使うときは sex_code が SEX_T、分類がそれぞれの合計のコード（年齢は AGE_YTHADULT_YGE15 など）の行に絞ります
-    - ILO の推計値の指標（indicators の is_modelled が true）は国どうしを比べられます。将来の年の値も含みます
+    - ILO の推計値の指標（indicators の is_modelled が true）は、定義をそろえ、欠けた値を補ったものです。将来の年の値も含みます。補った値は国のデータに基づかず不確かなので、国どうしの比較や順位付けに使わないよう ILO が注意しています
     - 各国が報告した値の指標は、国によって調査や定義が違います。同じ国・年に複数の調査の値があることがあるので、source_code と note_codes を確かめてください
     - 世界・地域などの集計の行があります。国だけを比べるときは areas の is_aggregate が false の行に絞ります
   en: |-
@@ -18,7 +18,7 @@ description:
     - The combination of indicator_id, area_code, source_code, sex_code, classification1_code, classification2_code, and year identifies one row. For indicators without sex or classification, those columns are empty, so compare empty as a value too (IS NOT DISTINCT FROM in SQL)
     - Units differ by indicator. See unit and unit_multiplier in indicators
     - Sex and classifications have total rows. To use only totals, filter to rows where sex_code is SEX_T and each classification is its total code (for age, AGE_YTHADULT_YGE15, etc.)
-    - ILO estimate indicators (is_modelled is true in indicators) can be compared across countries. They also include values for future years
+    - ILO estimate indicators (is_modelled is true in indicators) use harmonized definitions and imputed values. They also include values for future years. The ILO warns that imputed values are not based on national data, are highly uncertain, and should not be used for country comparisons or rankings
     - For indicators with values reported by countries, surveys and definitions differ by country. The same country and year may have values from more than one source, so check source_code and note_codes
     - There are aggregate rows for the world, regions, and others. To compare only countries, filter to rows where is_aggregate is false in areas
 sources: [ilostat]
@@ -52,8 +52,8 @@ columns:
       ja: 性別のコード
       en: Sex code
     description:
-      ja: SEX_T は合計、SEX_M は男性、SEX_F は女性。性別で分けない指標は空
-      en: SEX_T is total, SEX_M is male, and SEX_F is female. Empty for indicators that are not broken down by sex
+      ja: SEX_T は合計、SEX_M は男性、SEX_F は女性、SEX_O はその他。性別で分けない指標は空
+      en: SEX_T is total, SEX_M is male, SEX_F is female, and SEX_O is other. Empty for indicators that are not broken down by sex
     dimension: categorical
   - name: classification1_code
     title:
@@ -84,8 +84,8 @@ columns:
       ja: 状態のコード
       en: Status code
     description:
-      ja: B は系列の断絶、U は信頼性が低い値など。名称は codes の type が status の行
-      en: B is a break in series, U is unreliable, etc. The name is in the codes rows where type is status
+      ja: B は系列の断絶、U は信頼性が低い値、I は補完した値、M はモデルで外挿した値、A は調整した値、R は実際の値。印の無い値は空。名称は codes の status の行
+      en: B is a break in series, U is unreliable, I is imputed, M is a model-based extrapolation, A is adjusted, and R is a real value. Empty when unmarked, which is common even in modelled indicators. The name is in the codes rows where type is status
     dimension: categorical
   - name: note_codes
     title:

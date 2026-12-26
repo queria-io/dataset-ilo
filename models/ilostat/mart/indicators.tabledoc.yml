@@ -43,8 +43,8 @@ columns:
       ja: ILO の推計値か
       en: Whether it is an ILO estimate
     description:
-      ja: true は、国どうしを比べられるように ILO が欠けた値を補って推計した指標（ILO Modelled Estimates）
-      en: true means an indicator for which the ILO imputed missing values and produced estimates so that countries can be compared (ILO Modelled Estimates)
+      ja: true は、ILO が定義をそろえ、欠けた値を補って推計した指標（ILO Modelled Estimates）。false の指標でも、世界・地域の集計の行には ILO の推計値がある
+      en: true means an indicator for which the ILO harmonized definitions and imputed missing values (ILO Modelled Estimates). World and regional aggregates can be ILO estimates even when this is false
     dimension: categorical
   - name: unit
     title:
