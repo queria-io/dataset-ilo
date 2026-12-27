@@ -13,17 +13,30 @@ description:
 
     The source is the ILO. The values are the figures as published by the ILO. Queria renamed the columns and combined the per-indicator files into one table.
 topics:
-  - ILO
-  - ILOSTAT
-  - 労働統計
-  - 失業率
-  - 労働力率
-  - 賃金
-  - 最低賃金
-  - 労働時間
-  - 労働生産性
-  - SDGs
-  - 国際比較
+  ja:
+    - ILO
+    - ILOSTAT
+    - 労働統計
+    - 失業率
+    - 労働力率
+    - 賃金
+    - 最低賃金
+    - 労働時間
+    - 労働生産性
+    - SDGs
+    - 国際比較
+  en:
+    - ILO
+    - ILOSTAT
+    - labor statistics
+    - unemployment rate
+    - labor force participation rate
+    - wages
+    - minimum wage
+    - working hours
+    - labor productivity
+    - SDGs
+    - international comparison
 language: ja
 spatial_coverage: ["001"]
 
