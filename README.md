@@ -44,3 +44,7 @@ WHERE o.indicator_id = 'EAR_INEE_CUR_NB' AND o.classification1_code = 'CUR_TYPE_
 QUALIFY row_number() OVER (PARTITION BY area_code ORDER BY year DESC) = 1
 ORDER BY o.value DESC;
 ```
+
+## ライセンス
+
+このリポジトリのコードのライセンスは [MIT](LICENSE.md) です。データには適用されません。データの利用条件は、出典の説明を確認してください。
